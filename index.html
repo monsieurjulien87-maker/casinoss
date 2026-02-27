@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium online casino for the Canadian market. Secure games, welcome bonus, protected payments.">
+  <meta name="theme-color" content="#0d1520">
+  <meta name="msapplication-TileColor" content="#e6b84d">
+  <title>casinoroyal-canada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Fallback si le CSS externe ne charge pas (GitHub Pages, file://, etc.) -->
+  <style>
+    body { background: #0d1520 !important; color: #f5f5f7 !important; font-family: 'Inter', sans-serif; margin: 0; }
+    .age-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1rem; }
+    .age-modal { background: #12121a; border: 1px solid rgba(230,184,77,.35); border-radius: 20px; padding: 2rem; max-width: 440px; width: 100%; }
+    .age-badge { background: linear-gradient(135deg,#e6b84d,#f5d078); color: #0a0a0c; font-weight: 700; padding: .35rem .75rem; border-radius: 6px; display: inline-block; margin-bottom: .75rem; }
+    .age-modal-header h2 { color: #f0c14b; font-family: 'Playfair Display', serif; }
+    .age-modal-text { color: #b8b8c0; }
+    .age-modal-text.age-warning { color: #e6b84d; }
+    .btn-primary { background: linear-gradient(135deg,#e6b84d,#c9a02e); color: #0a0a0c !important; padding: .75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-ghost { background: transparent; color: #b8b8c0; border: 1px solid rgba(230,184,77,.35); padding: .75rem 1.5rem; border-radius: 8px; cursor: pointer; }
+    .header { position: fixed; top: 0; left: 0; right: 0; background: rgba(10,10,12,.9); border-bottom: 1px solid rgba(230,184,77,.2); z-index: 1000; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .header-777 { color: #e63946; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.75rem; }
+    .logo { color: #f0c14b !important; font-family: 'Playfair Display', serif; font-weight: 700; text-decoration: none; }
+    .hero { min-height: 100vh; padding: 6rem 0 4rem; display: flex; align-items: center; }
+    .hero-bg { position: absolute; inset: 0; background: #0d1520; }
+    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .hero-badge { color: #f0c14b; font-size: .8125rem; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 1rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.25rem,5vw,3.5rem); color: #f5f5f7; margin-bottom: 1rem; }
+    .hero-subtitle { color: #b8b8c0; font-size: 1.125rem; margin-bottom: 2rem; }
+    .btn-play-bonus { background: linear-gradient(180deg,#3cb043,#2d8a3e) !important; color: #fff !important; padding: 1rem 2rem; font-size: 1.125rem; font-weight: 700; border: none; border-radius: 12px; text-decoration: none; display: inline-block; }
+    .hero-legal { color: #b8b8c0; font-size: .875rem; }
+    .section { padding: 4rem 0; }
+    .section-title { color: #f0c14b; font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 2.5rem; font-size: 2rem; }
+    .games-coming { color: #e6b84d; text-align: center; font-weight: 600; font-style: italic; }
+    .section-security { background: #0f1419; }
+    .security-grid { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+    .security-item { text-align: center; }
+    .security-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .security-item h3 { color: #f5f5f7; }
+    .security-item p { color: #b8b8c0; }
+    .security-item a { color: #e6b84d; }
+    .footer { background: #12121a; padding: 3rem 0 2rem; border-top: 1px solid rgba(230,184,77,.2); }
+    .footer-nav a { color: #b8b8c0; text-decoration: none; }
+    .footer-nav a:hover { color: #e6b84d; }
+    .footer-legal p { color: #b8b8c0; font-size: .8125rem; }
+    .footer-legal p:first-child { color: #e6b84d; }
+    .footer-copy { color: #b8b8c0; font-size: .75rem; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .age-banner { display: none; background: linear-gradient(90deg,#c9a02e,#e6b84d); color: #0a0a0c; text-align: center; padding: .5rem 1rem; }
+  </style>
+  <script>
+    (function(){try{if(localStorage.getItem('casino_age_verified')==='true')document.documentElement.classList.add('age-verified-early');}catch(e){}})();
+  </script>
+</head>
+<body>
+  <aside class="age-banner" id="ageBanner" aria-hidden="true">
+    <p><strong>18+ or 19+</strong> as per your province's regulations. Gambling involves risks. Please play responsibly.</p>
+  </aside>
+
+  <div class="age-overlay" id="ageOverlay" role="dialog" aria-modal="true" aria-labelledby="ageModalTitle">
+    <div class="age-modal">
+      <div class="age-modal-header">
+        <span class="age-badge">18+ / 19+</span>
+        <h2 id="ageModalTitle">Adults only</h2>
+      </div>
+      <p class="age-modal-text">
+        This site is restricted to persons aged <strong>18 or over</strong> (or <strong>19</strong> as per your Canadian province's regulations).
+      </p>
+      <p class="age-modal-text age-warning">
+        Gambling involves risks of addiction and financial loss. Please play responsibly.
+      </p>
+      <form class="age-form" id="ageForm" novalidate>
+        <label class="age-checkbox-label">
+          <input type="checkbox" name="confirmAge" id="confirmAge" required aria-required="true">
+          <span class="checkmark"></span>
+          I am of legal age to gamble in my province and I accept the terms of access.
+        </label>
+        <div class="age-buttons">
+          <button type="submit" class="btn btn-primary" id="btnConfirmAge">Enter site</button>
+          <button type="button" class="btn btn-ghost" id="btnDecline">No, leave</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <header class="header" id="mainHeader">
+    <div class="container header-inner">
+      <span class="header-777">777</span>
+      <a href="#" class="logo">Casino Royal Canada</a>
+      <span class="header-777">777</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <p class="hero-badge">Licensed online casino in Canada 18+</p>
+        <h1 class="hero-title">Secure and regulated platform</h1>
+        <p class="hero-subtitle">Adults only. Thousands of games, generous bonuses, fast and secure registration.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-play-bonus btn-lg">Play and receive your bonus</a>
+        </div>
+        <p class="hero-legal">18+ or 19+ as per your province. Please play responsibly.</p>
+      </div>
+    </section>
+
+    <section class="section section-games" id="jeux">
+      <div class="container">
+        <h2 class="section-title">Our games</h2>
+        <p class="games-coming">Coming soon</p>
+      </div>
+    </section>
+
+    <section class="section section-security" id="securite">
+      <div class="container">
+        <h2 class="section-title">Security and trust</h2>
+        <div class="security-grid">
+          <div class="security-item">
+            <div class="security-icon">🔒</div>
+            <h3>Secure payments</h3>
+            <p>Encrypted transactions (SSL). Cards, bank transfers and e-wallets accepted.</p>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🛡️</div>
+            <h3>Protected data</h3>
+            <p>Your personal and financial information is encrypted and never shared without your consent. <a href="politique-confidentialite.html">Learn more</a>.</p>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">❤️</div>
+            <h3>Responsible gaming</h3>
+            <p>Deposit limits, self-exclusion and links to support. We are committed to safe play.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="politique-confidentialite.html">Privacy policy</a></li>
+            <li><a href="conditions.html">Terms and conditions</a></li>
+            <li><a href="jeu-responsable.html">Responsible gaming</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p><strong>Legal notice</strong></p>
+        <p>This site is restricted to persons aged <strong>18+</strong> or <strong>19+</strong> as per your Canadian province's regulations.</p>
+        <p>Gambling involves risks of addiction and financial loss. Please play responsibly.</p>
+      </div>
+      <p class="footer-copy">&copy; 2025. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
